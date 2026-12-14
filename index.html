@@ -54,13 +54,13 @@
         }
     </style>
 </head>
-<body class="bg-slate-200/80 text-slate-900 dark:bg-slate-900 dark:text-slate-100 h-[100dvh] overflow-hidden transition-colors duration-200 flex flex-col select-none sm:select-auto">
+<body class="bg-slate-200 text-slate-900 dark:bg-slate-950 dark:text-slate-100 h-[100dvh] overflow-hidden transition-colors duration-200 flex flex-col select-none sm:select-auto">
 
     <!-- Cabecera ampliada con tipografía más legible -->
-    <header class="h-14 md:h-16 shrink-0 z-30 bg-white dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 shadow-xs px-3 sm:px-6 flex items-center justify-between gap-2">
+    <header class="h-14 md:h-16 shrink-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-300 dark:border-slate-800 shadow-sm px-3 sm:px-6 flex items-center justify-between gap-2">
         <!-- Botón Menú / Ajustes + Título breve -->
         <div class="flex items-center gap-3 min-w-0">
-            <button onclick="openMenuDrawer()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 text-sm md:text-base font-semibold transition shrink-0" title="Abrir menú de temas, filtros y mapa de preguntas">
+            <button onclick="openMenuDrawer()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm md:text-base font-semibold transition shrink-0 shadow-xs" title="Abrir menú de temas, filtros y mapa de preguntas">
                 <svg class="w-5 h-5 text-indigo-700 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 <span>Menú</span>
                 <span id="activeFiltersBadge" class="hidden px-2 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">1</span>
@@ -73,24 +73,24 @@
 
         <!-- Marcadores compactos en vivo -->
         <div class="flex items-center gap-2.5 sm:gap-4 text-sm md:text-base font-semibold">
-            <span id="examTimerBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-900/50 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 font-mono" title="Tiempo restante de examen">
+            <span id="examTimerBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-900/50 border border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-mono" title="Tiempo restante de examen">
                 <span>⏱</span><strong id="examTimerText">90:00</strong>
             </span>
             <span id="liveScoreGroup" class="flex items-center gap-3 sm:gap-4">
-                <span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400" title="Aciertos">
+                <span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-bold" title="Aciertos">
                     <span>✓</span><strong id="statCorrect">0</strong>
                 </span>
-                <span class="inline-flex items-center gap-1 text-rose-700 dark:text-rose-400" title="Fallos">
+                <span class="inline-flex items-center gap-1 text-rose-700 dark:text-rose-400 font-bold" title="Fallos">
                     <span>✕</span><strong id="statWrong">0</strong>
                 </span>
-                <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-900/50 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300" title="Nota sobre 10">
+                <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-900/50 border border-indigo-300 dark:border-indigo-700 text-indigo-900 dark:text-indigo-200 font-bold" title="Nota sobre 10">
                     <span id="statScore">0.00</span>
                 </span>
             </span>
-            <span id="examAnsweredBadge" class="hidden px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+            <span id="examAnsweredBadge" class="hidden px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200">
                 Resp: <strong id="examAnsweredCount">0</strong>/<span id="examTotalCount">0</span>
             </span>
-            <button type="button" id="headerProgressChip" onclick="openMenuDrawer(true)" title="Abrir mapa de preguntas" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold transition">
+            <button type="button" id="headerProgressChip" onclick="openMenuDrawer(true)" title="Abrir mapa de preguntas" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold transition">
                 1/25
             </button>
         </div>
@@ -110,7 +110,7 @@
                 <span class="hidden sm:inline">Mezclar</span>
             </button>
 
-            <button onclick="toggleDarkMode()" title="Cambiar tema claro/oscuro" class="p-2 md:p-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
+            <button onclick="toggleDarkMode()" title="Cambiar tema claro/oscuro" class="p-2 md:p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition shadow-xs">
                 <svg class="w-4 h-4 md:w-5 md:h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 <svg class="w-4 h-4 md:w-5 md:h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
             </button>
@@ -126,7 +126,7 @@
     <main id="mainViewport" class="flex-1 min-h-0 max-w-6xl xl:max-w-7xl 2xl:max-w-[1536px] w-full mx-auto px-3 sm:px-6 lg:px-10 py-3 sm:py-5 flex flex-col justify-between overflow-hidden">
         
         <!-- Aviso compacto de modo repaso si está activo -->
-        <div id="reviewBanner" class="hidden shrink-0 mb-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700/60 px-4 py-2 flex items-center justify-between gap-2 text-sm text-amber-950 dark:text-amber-200">
+        <div id="reviewBanner" class="hidden shrink-0 mb-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/30 border border-amber-400 dark:border-amber-700/60 px-4 py-2 flex items-center justify-between gap-2 text-sm text-amber-950 dark:text-amber-200 shadow-xs">
             <span id="reviewBannerText" class="truncate"><strong>Modo Repaso:</strong> Preguntas falladas</span>
             <button onclick="exitReviewMode()" class="font-semibold px-2.5 py-1 rounded bg-amber-200 hover:bg-amber-300 dark:bg-amber-800 dark:hover:bg-amber-700 text-amber-950 dark:text-amber-100 shrink-0">
                 Salir
@@ -138,12 +138,12 @@
 
         <!-- Botonera fija inferior (siempre visible sin hacer scroll en modo 1 a 1) -->
         <div id="singleNavControls" class="shrink-0 pt-2.5 sm:pt-3.5 mt-2.5 border-t border-slate-300 dark:border-slate-800 flex items-center justify-between gap-3">
-            <button id="btnPrev" onclick="prevQuestion()" class="flex-1 sm:flex-initial sm:min-w-[165px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm sm:text-base shadow-xs hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
+            <button id="btnPrev" onclick="prevQuestion()" class="flex-1 sm:flex-initial sm:min-w-[165px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-semibold text-sm sm:text-base shadow-sm hover:bg-slate-100 hover:border-slate-400 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
                 <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 Anterior
             </button>
 
-            <button type="button" id="questionCounterText" onclick="openMenuDrawer(true)" title="Ver mapa de preguntas" class="px-3.5 py-1.5 rounded-lg hover:bg-slate-300/60 dark:hover:bg-slate-800 text-sm sm:text-base font-bold text-slate-700 dark:text-slate-300 text-center transition">
+            <button type="button" id="questionCounterText" onclick="openMenuDrawer(true)" title="Ver mapa de preguntas" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 text-center shadow-xs transition">
                 1 / 25
             </button>
 
@@ -156,14 +156,14 @@
 
     <!-- Menú Lateral Deslizable (Drawer) oculto por defecto -->
     <div id="menuBackdrop" onclick="closeMenuDrawer()" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden transition-opacity"></div>
-    <aside id="menuDrawer" class="fixed inset-y-0 left-0 z-50 w-96 max-w-[90vw] bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <aside id="menuDrawer" class="fixed inset-y-0 left-0 z-50 w-96 max-w-[90vw] bg-white dark:bg-slate-800 border-r border-slate-300 dark:border-slate-700 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
         <!-- Cabecera del Drawer -->
-        <div class="h-14 px-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between shrink-0">
+        <div class="h-14 px-4 border-b border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 flex items-center justify-between shrink-0">
             <div class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-md bg-indigo-600 text-white text-sm font-bold flex items-center justify-center">AE</span>
                 <h2 class="text-base font-bold text-slate-900 dark:text-white">Opciones y Filtros</h2>
             </div>
-            <button onclick="closeMenuDrawer()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="Cerrar menú">
+            <button onclick="closeMenuDrawer()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700 transition" title="Cerrar menú">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>
@@ -173,22 +173,22 @@
             
             <!-- Buscador rápido por palabra clave o artículo -->
             <div class="space-y-1.5">
-                <label for="searchInput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label for="searchInput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                     Buscar en enunciado
                 </label>
                 <div class="relative">
-                    <input type="text" id="searchInput" oninput="onSearchInput()" placeholder="Ej: 155, defensor, 19 2013..." class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/80 text-slate-800 dark:text-slate-100 pl-9 pr-8 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    <button id="btnClearSearch" onclick="clearSearch()" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-bold px-1">✕</button>
+                    <input type="text" id="searchInput" oninput="onSearchInput()" placeholder="Ej: 155, defensor, 19 2013..." class="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-700/80 text-slate-900 dark:text-slate-100 pl-9 pr-8 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <button id="btnClearSearch" onclick="clearSearch()" class="hidden absolute right-2.5 top-2.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 text-sm font-bold px-1">✕</button>
                 </div>
             </div>
 
             <!-- Selección de Tema -->
             <div class="space-y-1.5">
-                <label for="selectTema" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <label for="selectTema" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                     Filtrar por Tema
                 </label>
-                <select id="selectTema" onchange="applyFilters()" class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/80 text-slate-800 dark:text-slate-100 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <select id="selectTema" onchange="applyFilters()" class="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-700/80 text-slate-900 dark:text-slate-100 px-3 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     <option value="ALL">Todos los Temas (1 al 11)</option>
                     <option value="Tema 1">Tema 1. Constitución Española</option>
                     <option value="Tema 2">Tema 2. La Corona</option>
@@ -202,27 +202,27 @@
                     <option value="Tema 10">Tema 10. Administración Local</option>
                     <option value="Tema 11">Tema 11. La Organización de la UE</option>
                 </select>
-                <p id="availablePoolHint" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                    Disponibles con filtros actuales: <strong id="availablePoolCount">0</strong>
+                <p id="availablePoolHint" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                    Disponibles con filtros actuales: <strong id="availablePoolCount" class="text-slate-900 dark:text-slate-200">0</strong>
                 </p>
             </div>
 
             <!-- Filtro por Nivel de Dificultad -->
             <div class="space-y-1.5">
-                <span class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                     Nivel de Dificultad
                 </span>
-                <div class="grid grid-cols-4 rounded-xl bg-slate-100 dark:bg-slate-700 p-1 text-xs sm:text-sm font-semibold gap-0.5">
-                    <button id="btnDiffALL" onclick="setDifficultyFilter('ALL')" class="py-1.5 rounded-lg bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-xs transition">
+                <div class="grid grid-cols-4 rounded-xl bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-1 text-xs sm:text-sm font-semibold gap-0.5">
+                    <button id="btnDiffALL" onclick="setDifficultyFilter('ALL')" class="py-1.5 rounded-lg bg-white dark:bg-slate-600 text-indigo-700 dark:text-indigo-300 shadow-xs transition">
                         Todas
                     </button>
-                    <button id="btnDiffFacil" onclick="setDifficultyFilter('facil')" class="py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition">
+                    <button id="btnDiffFacil" onclick="setDifficultyFilter('facil')" class="py-1.5 rounded-lg text-slate-700 dark:text-slate-300 transition">
                         Fácil
                     </button>
-                    <button id="btnDiffMedia" onclick="setDifficultyFilter('intermedia')" class="py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition">
+                    <button id="btnDiffMedia" onclick="setDifficultyFilter('intermedia')" class="py-1.5 rounded-lg text-slate-700 dark:text-slate-300 transition">
                         Media
                     </button>
-                    <button id="btnDiffDificil" onclick="setDifficultyFilter('dificil')" class="py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition">
+                    <button id="btnDiffDificil" onclick="setDifficultyFilter('dificil')" class="py-1.5 rounded-lg text-slate-700 dark:text-slate-300 transition">
                         Difícil
                     </button>
                 </div>
@@ -231,10 +231,10 @@
             <!-- Longitud y Modo de Vista -->
             <div class="grid grid-cols-2 gap-2.5">
                 <div class="space-y-1">
-                    <label for="selectLimit" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <label for="selectLimit" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                         Preguntas
                     </label>
-                    <select id="selectLimit" onchange="applyFilters()" class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/80 text-slate-800 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <select id="selectLimit" onchange="applyFilters()" class="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-700/80 text-slate-900 dark:text-slate-100 px-3 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         <option value="25" selected>25 preg.</option>
                         <option value="50">50 preg.</option>
                         <option value="100">100 preg.</option>
@@ -243,14 +243,14 @@
                 </div>
 
                 <div class="space-y-1">
-                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                         Vista
                     </span>
-                    <div class="grid grid-cols-2 rounded-xl bg-slate-100 dark:bg-slate-700 p-1 text-sm font-semibold">
-                        <button type="button" id="btnModeSingle" onclick="setViewMode('single')" class="py-1 rounded-lg bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-xs transition">
+                    <div class="grid grid-cols-2 rounded-xl bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-1 text-sm font-semibold">
+                        <button type="button" id="btnModeSingle" onclick="setViewMode('single')" class="py-1 rounded-lg bg-white dark:bg-slate-600 text-indigo-700 dark:text-indigo-300 shadow-xs transition">
                             1 a 1
                         </button>
-                        <button type="button" id="btnModeAll" onclick="setViewMode('all')" class="py-1 rounded-lg text-slate-600 dark:text-slate-300 transition">
+                        <button type="button" id="btnModeAll" onclick="setViewMode('all')" class="py-1 rounded-lg text-slate-700 dark:text-slate-300 transition">
                             Lista
                         </button>
                     </div>
@@ -260,83 +260,83 @@
             <!-- Modo de Estudio / Examen -->
             <div class="space-y-1.5">
                 <div class="flex items-center justify-between">
-                    <span class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                         Modo de Test
                     </span>
-                    <select id="selectExamMinutes" onchange="changeExamDuration()" class="hidden text-xs sm:text-sm rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 px-2 py-0.5 focus:outline-none">
+                    <select id="selectExamMinutes" onchange="changeExamDuration()" class="hidden text-xs sm:text-sm rounded-lg border border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/40 text-amber-950 dark:text-amber-200 px-2 py-0.5 focus:outline-none">
                         <option value="25">25 min</option>
                         <option value="50">50 min</option>
                         <option value="90" selected>90 min</option>
                         <option value="0">Sin límite</option>
                     </select>
                 </div>
-                <div class="grid grid-cols-2 rounded-xl bg-slate-100 dark:bg-slate-700 p-1 text-sm font-semibold">
-                    <button id="btnStudyPractice" onclick="setStudyMode('practice')" class="py-1.5 rounded-lg bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-xs transition">
+                <div class="grid grid-cols-2 rounded-xl bg-slate-200/80 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 p-1 text-sm font-semibold">
+                    <button id="btnStudyPractice" onclick="setStudyMode('practice')" class="py-1.5 rounded-lg bg-white dark:bg-slate-600 text-indigo-700 dark:text-indigo-300 shadow-xs transition">
                         Práctica
                     </button>
-                    <button id="btnStudyExam" onclick="setStudyMode('exam')" class="py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition">
+                    <button id="btnStudyExam" onclick="setStudyMode('exam')" class="py-1.5 rounded-lg text-slate-700 dark:text-slate-300 transition">
                         Examen ⏱
                     </button>
                 </div>
             </div>
 
             <!-- Preferencias del test -->
-            <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-700/70">
-                <span class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-700/70">
+                <span class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                     Preferencias
                 </span>
 
-                <label class="flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-700 dark:text-slate-200">
+                <label class="flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-800 dark:text-slate-200">
                     <span>Mezclar opciones (A, B, C, D)</span>
-                    <input type="checkbox" id="chkShuffleOptions" checked onchange="toggleShuffleOptions()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600">
+                    <input type="checkbox" id="chkShuffleOptions" checked onchange="toggleShuffleOptions()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-400 dark:border-slate-600">
                 </label>
 
-                <label class="flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-700 dark:text-slate-200">
+                <label class="flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-800 dark:text-slate-200">
                     <span>Evitar preguntas repetidas</span>
-                    <input type="checkbox" id="chkDeduplicate" checked onchange="applyFilters()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600">
+                    <input type="checkbox" id="chkDeduplicate" checked onchange="applyFilters()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-400 dark:border-slate-600">
                 </label>
 
-                <label class="flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-700 dark:text-slate-200">
+                <label class="flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-800 dark:text-slate-200">
                     <span>Restar 1/3 por cada fallo</span>
-                    <input type="checkbox" id="chkPenalty" onchange="onPreferenceChange()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600">
+                    <input type="checkbox" id="chkPenalty" onchange="onPreferenceChange()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-400 dark:border-slate-600">
                 </label>
 
-                <label class="flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-700 dark:text-slate-200">
+                <label class="flex items-center justify-between gap-2 cursor-pointer text-sm text-slate-800 dark:text-slate-200">
                     <span>Avance automático al acertar</span>
-                    <input type="checkbox" id="chkAutoAdvance" onchange="onPreferenceChange()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600">
+                    <input type="checkbox" id="chkAutoAdvance" onchange="onPreferenceChange()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-400 dark:border-slate-600">
                 </label>
             </div>
             <!-- Botones de acción y Cuaderno de Fallos -->
-            <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-700/70">
-                <button id="btnReviewWrong" onclick="startReviewWrong(); closeMenuDrawer();" disabled class="w-full py-2.5 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-100 dark:disabled:bg-slate-700/50 text-white disabled:text-slate-400 font-semibold text-sm transition flex items-center justify-center gap-1.5">
+            <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-700/70">
+                <button id="btnReviewWrong" onclick="startReviewWrong(); closeMenuDrawer();" disabled class="w-full py-2.5 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 dark:disabled:bg-slate-700/50 text-white disabled:text-slate-500 font-semibold text-sm transition flex items-center justify-center gap-1.5 shadow-xs">
                     <span>Repasar falladas actuales (<span id="wrongCountBtn">0</span>)</span>
                 </button>
 
-                <button id="btnHistoricWrong" onclick="startHistoricWrongQuiz(); closeMenuDrawer();" disabled class="w-full py-2.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-100 dark:disabled:bg-slate-700/50 text-white disabled:text-slate-400 font-semibold text-sm transition flex items-center justify-center gap-1.5">
+                <button id="btnHistoricWrong" onclick="startHistoricWrongQuiz(); closeMenuDrawer();" disabled class="w-full py-2.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-200 dark:disabled:bg-slate-700/50 text-white disabled:text-slate-500 font-semibold text-sm transition flex items-center justify-center gap-1.5 shadow-xs">
                     <span>Cuaderno de fallos histórico (<span id="historicWrongCountBtn">0</span>)</span>
                 </button>
 
                 <div class="grid grid-cols-2 gap-2">
-                    <button onclick="closeMenuDrawer(); openResetModal();" class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-700 dark:text-slate-200 font-medium text-sm transition">
+                    <button onclick="closeMenuDrawer(); openResetModal();" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-200 font-semibold text-sm transition">
                         Reiniciar test
                     </button>
-                    <button id="btnClearHistoric" onclick="openClearHistoricModal()" class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-slate-600 dark:text-slate-300 hover:text-rose-600 font-medium text-sm transition">
+                    <button id="btnClearHistoric" onclick="openClearHistoricModal()" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 hover:bg-rose-100 hover:border-rose-300 dark:bg-slate-800 dark:hover:bg-rose-950/30 text-slate-700 dark:text-slate-300 hover:text-rose-700 font-semibold text-sm transition">
                         Limpiar historial
                     </button>
                 </div>
             </div>
 
-            <div class="text-xs text-center text-slate-400 dark:text-slate-500 space-y-1">
+            <div class="text-xs text-center text-slate-500 dark:text-slate-400 space-y-1">
                 <p>Teclas: <strong>A-D / 1-4</strong> • <strong>← / →</strong> • Móvil: <strong>Deslizar</strong></p>
-                <p id="bankStatsFooter" class="text-slate-500 dark:text-slate-400 font-medium">Cargando banco de preguntas...</p>
+                <p id="bankStatsFooter" class="text-slate-600 dark:text-slate-400 font-semibold">Cargando banco de preguntas...</p>
             </div>
 
             <!-- Mapa de Preguntas -->
-            <div id="questionMapSection" class="pt-2 border-t border-slate-100 dark:border-slate-700/70 space-y-2">
+            <div id="questionMapSection" class="pt-2 border-t border-slate-200 dark:border-slate-700/70 space-y-2">
                 <div class="flex items-center justify-between text-xs sm:text-sm">
-                    <span class="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mapa del Test</span>
-                    <span class="text-slate-500 dark:text-slate-400">
-                        Pend: <strong id="statPending">0</strong> • <strong id="progressPercent">0%</strong>
+                    <span class="font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Mapa del Test</span>
+                    <span class="text-slate-600 dark:text-slate-400">
+                        Pend: <strong id="statPending" class="text-slate-900 dark:text-slate-200">0</strong> • <strong id="progressPercent" class="text-slate-900 dark:text-slate-200">0%</strong>
                     </span>
                 </div>
                 <div id="questionGrid" class="grid grid-cols-5 gap-1.5 max-h-52 overflow-y-auto pr-0.5"></div>
@@ -1694,8 +1694,8 @@
                 const btn = document.getElementById(id);
                 if (!btn) return;
                 btn.className = key === difficultyFilter
-                    ? 'py-1.5 rounded-lg bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-xs transition'
-                    : 'py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition';
+                    ? 'py-1.5 rounded-lg bg-white dark:bg-slate-600 text-indigo-700 dark:text-indigo-300 shadow-xs transition'
+                    : 'py-1.5 rounded-lg text-slate-700 dark:text-slate-300 transition';
             });
         }
 
@@ -1855,8 +1855,8 @@
             const container = document.getElementById('questionsContainer');
 
             if (btnSingle && btnAll) {
-                const singleCls = 'py-1 rounded-lg bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-xs transition';
-                const idleCls = 'py-1 rounded-lg text-slate-600 dark:text-slate-300 transition';
+                const singleCls = 'py-1 rounded-lg bg-white dark:bg-slate-600 text-indigo-700 dark:text-indigo-300 shadow-xs transition';
+                const idleCls = 'py-1 rounded-lg text-slate-700 dark:text-slate-300 transition';
                 btnSingle.className = viewMode === 'single' ? singleCls : idleCls;
                 btnAll.className = viewMode === 'all' ? singleCls : idleCls;
             }
@@ -1886,8 +1886,8 @@
             const liveScore = document.getElementById('liveScoreGroup');
             const answeredBadge = document.getElementById('examAnsweredBadge');
 
-            const activeCls = 'py-1.5 rounded-lg bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-xs transition';
-            const idleCls = 'py-1.5 rounded-lg text-slate-600 dark:text-slate-300 transition';
+            const activeCls = 'py-1.5 rounded-lg bg-white dark:bg-slate-600 text-indigo-700 dark:text-indigo-300 shadow-xs transition';
+            const idleCls = 'py-1.5 rounded-lg text-slate-700 dark:text-slate-300 transition';
 
             if (studyMode === 'exam') {
                 if (btnExam) btnExam.className = activeCls;
@@ -2184,7 +2184,13 @@
             if (newCard) {
                 existingCard.replaceWith(newCard);
                 if (viewMode === 'single') {
-                    requestAnimationFrame(fitSingleCardToViewport);
+                    requestAnimationFrame(() => {
+                        fitSingleCardToViewport();
+                        const expBox = newCard.querySelector('[data-explanation-box]');
+                        if (expBox) {
+                            expBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                    });
                 }
             }
         }
@@ -2421,12 +2427,12 @@
 
         function getDifficultyBadgeHtml(diff) {
             if (diff === 'facil') {
-                return '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold">Fácil</span>';
+                return '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 dark:border-emerald-800 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-300 text-xs sm:text-sm font-semibold">Fácil</span>';
             }
             if (diff === 'dificil') {
-                return '<span class="px-2.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300 text-xs sm:text-sm font-semibold">Difícil</span>';
+                return '<span class="px-2.5 py-0.5 rounded-md bg-rose-100 border border-rose-300 dark:border-rose-800 dark:bg-rose-900/40 text-rose-900 dark:text-rose-300 text-xs sm:text-sm font-semibold">Difícil</span>';
             }
-            return '<span class="px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-semibold">Media</span>';
+            return '<span class="px-2.5 py-0.5 rounded-md bg-amber-100 border border-amber-300 dark:border-amber-800 dark:bg-amber-900/40 text-amber-900 dark:text-amber-300 text-xs sm:text-sm font-semibold">Media</span>';
         }
 
         // Construcción del HTML de cada tarjeta de pregunta con tipografía amplia y legible
@@ -2438,40 +2444,41 @@
             const correctDispIdx = getCorrectDisplayedIndex(q);
 
             const wrapperCls = viewMode === 'single'
-                ? 'max-h-full w-full my-auto flex flex-col bg-white dark:bg-slate-800 rounded-2xl border border-slate-300 dark:border-slate-700 p-4 sm:p-6 lg:p-8 shadow-sm fade-in overflow-hidden'
-                : 'list-card-opt mb-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-300 dark:border-slate-700 p-5 sm:p-6 lg:p-7 shadow-sm fade-in';
+                ? 'max-h-full w-full my-auto flex flex-col bg-white dark:bg-slate-800 rounded-2xl border border-slate-300 dark:border-slate-700 p-3.5 sm:p-6 lg:p-8 shadow-md fade-in overflow-y-auto'
+                : 'list-card-opt mb-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-300 dark:border-slate-700 p-5 sm:p-6 lg:p-7 shadow-md fade-in';
 
             const optionsHtml = order.map((origIdx, dispIdx) => {
                 const optText = q.opts[origIdx] || '';
-                let btnCls = 'border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-700/40 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-900 dark:text-slate-100';
-                let badgeCls = 'bg-white dark:bg-slate-600 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-500';
+                let btnCls = 'border-2 border-slate-300 dark:border-slate-600 bg-slate-100 hover:bg-indigo-50/80 hover:border-indigo-500 dark:bg-slate-700/70 dark:hover:bg-slate-700 dark:hover:border-indigo-400 text-slate-900 dark:text-slate-100 shadow-xs';
+                let badgeCls = 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-400 dark:border-slate-500 shadow-2xs';
                 let statusIcon = '';
 
                 if (revealFeedback) {
                     if (dispIdx === correctDispIdx) {
-                        btnCls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 font-medium';
-                        badgeCls = 'bg-emerald-600 text-white border-emerald-600';
-                        statusIcon = '<span class="ml-auto text-emerald-600 dark:text-emerald-400 text-lg font-bold shrink-0">✓</span>';
+                        btnCls = 'border-2 border-emerald-600 bg-emerald-100/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 font-semibold shadow-xs';
+                        badgeCls = 'bg-emerald-600 text-white border-emerald-700';
+                        statusIcon = '<span class="ml-auto text-emerald-700 dark:text-emerald-400 text-lg font-bold shrink-0">✓</span>';
                     } else if (isAnswered && dispIdx === selectedIdx) {
-                        btnCls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 font-medium';
-                        badgeCls = 'bg-rose-600 text-white border-rose-600';
-                        statusIcon = '<span class="ml-auto text-rose-600 dark:text-rose-400 text-lg font-bold shrink-0">✕</span>';
+                        btnCls = 'border-2 border-rose-600 bg-rose-100/90 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100 font-semibold shadow-xs';
+                        badgeCls = 'bg-rose-600 text-white border-rose-700';
+                        statusIcon = '<span class="ml-auto text-rose-700 dark:text-rose-400 text-lg font-bold shrink-0">✕</span>';
                     } else {
-                        btnCls = 'border-slate-200 dark:border-slate-700/70 bg-slate-50/40 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 opacity-75';
+                        btnCls = 'border border-slate-300 dark:border-slate-700/70 bg-slate-100/70 dark:bg-slate-800/40 text-slate-600 dark:text-slate-400 opacity-80';
+                        badgeCls = 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-600';
                     }
                 } else if (isAnswered && dispIdx === selectedIdx) {
-                    btnCls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100 font-medium';
-                    badgeCls = 'bg-indigo-600 text-white border-indigo-600';
+                    btnCls = 'border-2 border-indigo-600 bg-indigo-100/90 dark:bg-indigo-950/60 text-indigo-950 dark:text-indigo-100 font-semibold shadow-xs';
+                    badgeCls = 'bg-indigo-600 text-white border-indigo-700';
                 }
 
                 const disabledAttr = (studyMode === 'practice' && isAnswered) || (studyMode === 'exam' && examFinished) ? 'disabled' : '';
 
                 return `
-                    <button type="button" ${disabledAttr} onclick="selectOption('${q.uid}', ${dispIdx})" class="option-btn w-full text-left p-3 sm:p-4 rounded-xl border ${btnCls} flex items-start gap-3 sm:gap-3.5">
-                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg ${badgeCls} text-sm sm:text-base font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <button type="button" ${disabledAttr} onclick="selectOption('${q.uid}', ${dispIdx})" class="option-btn w-full text-left p-2.5 sm:p-3.5 rounded-xl ${btnCls} flex items-start gap-2.5 sm:gap-3.5">
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg ${badgeCls} text-xs sm:text-base font-bold flex items-center justify-center shrink-0 mt-0.5">
                             ${LETTERS[dispIdx]}
                         </span>
-                        <span class="text-sm sm:text-base lg:text-lg leading-relaxed flex-1">${escapeHtml(optText)}</span>
+                        <span class="text-sm sm:text-base lg:text-lg leading-snug sm:leading-relaxed flex-1">${escapeHtml(optText)}</span>
                         ${statusIcon}
                     </button>
                 `;
@@ -2481,10 +2488,10 @@
             if (revealFeedback) {
                 const userGotIt = isAnswered && isAnswerCorrect(q, selectedIdx);
                 const boxCls = !isAnswered
-                    ? 'bg-slate-100 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200'
+                    ? 'bg-slate-100 dark:bg-slate-700/60 border-slate-400 dark:border-slate-600 text-slate-900 dark:text-slate-200'
                     : userGotIt
-                        ? 'bg-emerald-50/90 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200'
-                        : 'bg-rose-50/90 dark:bg-rose-950/35 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-200';
+                        ? 'bg-emerald-100/80 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200'
+                        : 'bg-rose-100/80 dark:bg-rose-950/40 border-rose-400 dark:border-rose-800 text-rose-950 dark:text-rose-200';
                 const heading = !isAnswered
                     ? `Sin responder • Respuesta correcta: ${LETTERS[correctDispIdx]}`
                     : userGotIt
@@ -2492,7 +2499,7 @@
                         : `Incorrecta • La respuesta correcta es la ${LETTERS[correctDispIdx]}`;
 
                 explanationHtml = `
-                    <div class="mt-3.5 p-3.5 sm:p-4 rounded-xl border ${boxCls} text-sm sm:text-base leading-relaxed shrink-0">
+                    <div data-explanation-box class="mt-3 sm:mt-3.5 p-3 sm:p-4 rounded-xl border ${boxCls} text-xs sm:text-base leading-relaxed shrink-0">
                         <div class="font-bold mb-1">${heading}</div>
                         <p class="opacity-95">${escapeHtml(q.j)}</p>
                     </div>
@@ -2502,27 +2509,27 @@
             return `
                 <article id="card_q_${idx}" class="${wrapperCls}">
                     <div class="shrink-0">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3 pb-2 border-b border-slate-200 dark:border-slate-700/80">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300 text-xs sm:text-sm font-bold shrink-0">
+                                <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 border border-indigo-300 dark:border-indigo-700 dark:bg-indigo-900/50 text-indigo-900 dark:text-indigo-200 text-xs sm:text-sm font-bold shrink-0">
                                     #${idx + 1}
                                 </span>
-                                <span class="text-xs sm:text-sm md:text-base font-semibold text-slate-600 dark:text-slate-300 truncate">
+                                <span class="text-xs sm:text-sm md:text-base font-semibold text-slate-700 dark:text-slate-300 truncate">
                                     ${escapeHtml(q.tema)}
                                 </span>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
                                 ${getDifficultyBadgeHtml(q.difficulty)}
-                                <span class="text-xs sm:text-sm font-mono text-slate-400 dark:text-slate-500">${escapeHtml(q.ref)}</span>
+                                <span class="text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400">${escapeHtml(q.ref)}</span>
                             </div>
                         </div>
 
-                        <h2 id="questionTitleEl" class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-slate-900 dark:text-white leading-snug mb-4 sm:mb-5">
+                        <h2 id="questionTitleEl" class="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-slate-900 dark:text-white leading-snug mb-3 sm:mb-5">
                             ${escapeHtml(q.q)}
                         </h2>
                     </div>
 
-                    <div id="optionsListEl" class="space-y-2.5 sm:space-y-3 ${viewMode === 'single' ? 'min-h-0 overflow-y-auto pr-0.5' : ''}">
+                    <div id="optionsListEl" class="space-y-2.5 sm:space-y-3 shrink-0">
                         ${optionsHtml}
                     </div>
 
