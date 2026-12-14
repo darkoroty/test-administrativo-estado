@@ -190,18 +190,7 @@
                     Filtrar por Tema
                 </label>
                 <select id="selectTema" onchange="applyFilters()" class="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-700/80 text-slate-900 dark:text-slate-100 px-3 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <option value="ALL">Todos los Temas (1 al 11)</option>
-                    <option value="Tema 1">Tema 1. Constitución Española</option>
-                    <option value="Tema 2">Tema 2. La Corona</option>
-                    <option value="Tema 3">Tema 3. Las Cortes Generales</option>
-                    <option value="Tema 4">Tema 4. El Poder Judicial - LOPJ</option>
-                    <option value="Tema 5">Tema 5. El Gobierno y la Administración</option>
-                    <option value="Tema 6">Tema 6. El Gobierno Abierto</option>
-                    <option value="Tema 7">Tema 7. Ley 19/2013 Transparencia y Buen Gobierno</option>
-                    <option value="Tema 8">Tema 8. La Administración General del Estado</option>
-                    <option value="Tema 9">Tema 9. Las Comunidades Autónomas</option>
-                    <option value="Tema 10">Tema 10. Administración Local</option>
-                    <option value="Tema 11">Tema 11. La Organización de la UE</option>
+                    <option value="ALL">Todos los Temas</option>
                 </select>
                 <p id="availablePoolHint" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                     Disponibles con filtros actuales: <strong id="availablePoolCount" class="text-slate-900 dark:text-slate-200">0</strong>
@@ -589,6 +578,55 @@
             }
             ALL_QUESTIONS = list;
             uniqueCountCache = null;
+            populateTemaSelector();
+        }
+
+        // Genera dinámicamente las opciones del desplegable de temas a partir de preguntas.js
+        function populateTemaSelector() {
+            const select = document.getElementById('selectTema');
+            if (!select) return;
+
+            const prevValue = select.value || 'ALL';
+            const temaMap = new Map(); // { "Tema 1": "Tema 1. Constitución Española", ... }
+
+            for (let i = 0; i < ALL_QUESTIONS.length; i++) {
+                const fullTema = String(ALL_QUESTIONS[i].tema || '').trim();
+                if (!fullTema) continue;
+                const match = fullTema.match(/^(Tema\s+\d+)/i);
+                const key = match ? match[1].replace(/\s+/g, ' ') : fullTema;
+                // Conserva la etiqueta más descriptiva si hay variantes (ej. con o sin punto final)
+                const cleanLabel = fullTema.replace(/\.+$/, '');
+                if (!temaMap.has(key) || cleanLabel.length > temaMap.get(key).length) {
+                    temaMap.set(key, cleanLabel);
+                }
+            }
+
+            // Ordenación natural por número de tema (Tema 1, Tema 2 ... Tema 10, Tema 11, Tema 12...)
+            const sortedEntries = Array.from(temaMap.entries()).sort((a, b) => {
+                const numA = parseInt((a[0].match(/\d+/) || ['9999'])[0], 10);
+                const numB = parseInt((b[0].match(/\d+/) || ['9999'])[0], 10);
+                if (numA !== numB) return numA - numB;
+                return a[0].localeCompare(b[0], 'es');
+            });
+
+            const maxNum = sortedEntries.reduce((max, [k]) => {
+                const n = parseInt((k.match(/\d+/) || ['0'])[0], 10);
+                return n > max ? n : max;
+            }, 0);
+
+            const allLabel = maxNum > 0
+                ? `Todos los Temas (1 al ${maxNum})`
+                : `Todos los Temas (${sortedEntries.length})`;
+
+            let html = `<option value="ALL">${escapeHtml(allLabel)}</option>`;
+            for (const [key, label] of sortedEntries) {
+                html += `<option value="${escapeHtml(key)}">${escapeHtml(label)}</option>`;
+            }
+            select.innerHTML = html;
+
+            if (prevValue === 'ALL' || temaMap.has(prevValue)) {
+                select.value = prevValue;
+            }
         }
 
         function updateBankFooterStats() {
