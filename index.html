@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="manifest" href="./manifest.json">
     <title>Test Oposición: Administrativo/a del Estado</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -438,9 +440,12 @@
         </div>
     </div>
 
+    <!-- Carga opcional del archivo externo preguntas.js en GitHub Pages -->
+    <script src="./preguntas.js" onerror="console.info('Usando banco de preguntas integrado.')"></script>
+
     <script>
-        // Banco de preguntas con los 12 bloques disponibles (300 preguntas brutas)
-        const RAW_TESTS = [
+        // Banco de preguntas integrado (respaldo si no existe preguntas.js externo)
+        const EMBEDDED_RAW_TESTS = [
             // =========================================================================
             // BLOQUE 1: 20261123 Test aleatorio 01 (25 preguntas)
             // =========================================================================
@@ -1135,6 +1140,11 @@
                 ]
             }
         ];
+
+        // Si existe preguntas.js externo con datos, se usa; si no, usa el integrado
+        const RAW_TESTS = (Array.isArray(window.EXTERNAL_RAW_TESTS) && window.EXTERNAL_RAW_TESTS.length > 0)
+            ? window.EXTERNAL_RAW_TESTS
+            : EMBEDDED_RAW_TESTS;
 
         const LETTERS = ['A', 'B', 'C', 'D'];
         const STORAGE_SESSION_KEY = 'ae_oposicion_session_v3';
@@ -2663,6 +2673,13 @@
             setupTouchSwipe();
             setupListInfiniteScroll();
             initApp();
+
+            // Registro del Service Worker para modo offline e instalación como App (PWA)
+            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('No se pudo registrar el Service Worker:', err);
+                });
+            }
         };
     </script>
 </body>
