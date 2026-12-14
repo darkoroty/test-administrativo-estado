@@ -123,7 +123,7 @@
     </div>
 
     <!-- Contenedor Principal amplio en PC (1360px) y Zero-Scroll -->
-    <main id="mainViewport" class="flex-1 min-h-0 max-w-6xl xl:max-w-7xl w-full mx-auto px-3 sm:px-5 lg:px-8 py-2 sm:py-3.5 lg:py-4 flex flex-col justify-between overflow-hidden">
+    <main id="mainViewport" class="flex-1 min-h-0 max-w-5xl xl:max-w-6xl w-full mx-auto px-3 sm:px-5 lg:px-8 py-2 sm:py-4 flex flex-col justify-between overflow-hidden">
         
         <!-- Aviso compacto de modo repaso si está activo -->
         <div id="reviewBanner" class="hidden shrink-0 mb-2 rounded-xl bg-amber-100 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-700/60 px-3 py-1.5 flex items-center justify-between gap-2 text-xs text-amber-950 dark:text-amber-200">
@@ -133,8 +133,8 @@
             </button>
         </div>
 
-        <!-- Zona de Pregunta(s) adaptable sin scroll en modo 1 a 1 -->
-        <div id="questionsContainer" class="flex-1 min-h-0 flex flex-col overflow-hidden"></div>
+        <!-- Zona de Pregunta(s) centrada verticalmente y sin huecos vacíos -->
+        <div id="questionsContainer" class="flex-1 min-h-0 flex flex-col justify-center overflow-hidden"></div>
 
         <!-- Botonera fija inferior (siempre visible sin hacer scroll en modo 1 a 1) -->
         <div id="singleNavControls" class="shrink-0 pt-2 sm:pt-3 mt-2 border-t border-slate-300 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -1863,7 +1863,9 @@
             if (container) {
                 container.classList.toggle('overflow-y-auto', viewMode === 'all');
                 container.classList.toggle('pr-0.5', viewMode === 'all');
+                container.classList.toggle('justify-start', viewMode === 'all');
                 container.classList.toggle('overflow-hidden', viewMode === 'single');
+                container.classList.toggle('justify-center', viewMode === 'single');
             }
             if (navControls) {
                 navControls.classList.toggle('hidden', viewMode !== 'single');
@@ -2436,7 +2438,7 @@
             const correctDispIdx = getCorrectDisplayedIndex(q);
 
             const wrapperCls = viewMode === 'single'
-                ? 'flex-1 min-h-0 flex flex-col justify-between bg-white dark:bg-slate-800 rounded-2xl border border-slate-300 dark:border-slate-700 p-3.5 sm:p-5 lg:p-6 shadow-sm fade-in overflow-hidden'
+                ? 'max-h-full w-full my-auto flex flex-col bg-white dark:bg-slate-800 rounded-2xl border border-slate-300 dark:border-slate-700 p-3.5 sm:p-5 lg:p-6 shadow-sm fade-in overflow-hidden'
                 : 'list-card-opt mb-4 bg-white dark:bg-slate-800 rounded-2xl border border-slate-300 dark:border-slate-700 p-4 sm:p-5 shadow-sm fade-in';
 
             const optionsHtml = order.map((origIdx, dispIdx) => {
@@ -2515,12 +2517,12 @@
                             </div>
                         </div>
 
-                        <h2 id="questionTitleEl" class="text-sm sm:text-base lg:text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2.5 sm:mb-3">
+                        <h2 id="questionTitleEl" class="text-sm sm:text-base lg:text-lg font-bold text-slate-900 dark:text-white leading-snug mb-3 sm:mb-4">
                             ${escapeHtml(q.q)}
                         </h2>
                     </div>
 
-                    <div id="optionsListEl" class="space-y-2 ${viewMode === 'single' ? 'flex-1 min-h-0 overflow-y-auto pr-0.5 flex flex-col justify-center' : ''}">
+                    <div id="optionsListEl" class="space-y-2 sm:space-y-2.5 ${viewMode === 'single' ? 'min-h-0 overflow-y-auto pr-0.5' : ''}">
                         ${optionsHtml}
                     </div>
 
