@@ -6,8 +6,7 @@ const CACHE_NAME = 'test-age-cache-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './preguntas.js',
-  './manifest.json'
+  './preguntas.js'
 ];
 
 // 1. Instalación: descarga y guarda los archivos en la caché del navegador
@@ -37,14 +36,13 @@ self.addEventListener('activate', (event) => {
 });
 
 // 3. Estrategia Network-First (Red primero, Caché como respaldo)
-// Si tienes internet, descarga siempre las preguntas más recientes; si estás en el metro/avión sin cobertura, usa la copia guardada.
+// Si tienes internet, descarga siempre las preguntas más recientes; si estás sin cobertura, usa la copia guardada.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
-        // Si la respuesta de red es válida, actualizamos la caché silenciosamente
         if (networkResponse && networkResponse.status === 200) {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
@@ -54,7 +52,6 @@ self.addEventListener('fetch', (event) => {
         return networkResponse;
       })
       .catch(() => {
-        // Sin conexión a internet: servimos desde la caché local
         return caches.match(event.request);
       })
   );
