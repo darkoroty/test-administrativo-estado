@@ -2007,11 +2007,13 @@
             setupListInfiniteScroll();
             initApp();
 
-            // Registro del Service Worker para modo offline
-            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-                navigator.serviceWorker.register('./sw.js').catch((err) => {
-                    console.warn('No se pudo registrar el Service Worker:', err);
-                });
+            // Se elimina el registro de sw.js y se limpian registros antiguos para evitar cachés al añadir preguntas
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then((registrations) => {
+                    for (const registration of registrations) {
+                        registration.unregister();
+                    }
+                }).catch(() => {});
             }
         };
     </script>
