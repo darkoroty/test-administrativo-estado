@@ -173,7 +173,19 @@
 
         <!-- Contenido desplazable del menú -->
         <div class="flex-1 overflow-y-auto p-4 space-y-4 text-sm sm:text-base">
-            
+
+            <!-- Preguntas importantes -->
+            <div class="space-y-2 p-3 rounded-xl border border-amber-300 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/20">
+                <button type="button" id="btnImportant" onclick="toggleImportantOnly()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/30 dark:hover:bg-amber-900/50 border border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-bold text-sm sm:text-base transition">
+                    <span>⭐ Preguntas importantes <span class="font-semibold opacity-80">(<span id="importantCountBadge">0</span>)</span></span>
+                    <span id="importantStateText" class="text-xs font-semibold opacity-90">Desactivado</span>
+                </button>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                    Las claves para el examen, ordenadas por tema. Elige un tema para estudiarlo:
+                </p>
+                <div id="importantTemaChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
             <!-- Buscador rápido por palabra clave o artículo -->
             <div class="space-y-1.5">
                 <label for="searchInput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
@@ -191,7 +203,7 @@
                 <label for="selectTema" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                     Filtrar por Tema
                 </label>
-                <select id="selectTema" onchange="applyFilters()" class="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-700/80 text-slate-900 dark:text-slate-100 px-3 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <select id="selectTema" onchange="applyFilters(); renderImportantChips();" class="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-700/80 text-slate-900 dark:text-slate-100 px-3 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     <option value="ALL">Todos los Temas</option>
                 </select>
                 <p id="availablePoolHint" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
@@ -1129,6 +1141,35 @@
             // <-- AQUÍ PUEDES PEGAR NUEVOS BLOQUES DE PREGUNTAS DIRECTAMENTE
         ];
 
+        // =========================================================================
+        // PREGUNTAS IMPORTANTES (claves para el examen)
+        // Para añadir más en el futuro: pon su ref aquí abajo, o añade `imp: true` a la pregunta.
+        // =========================================================================
+        const IMPORTANT_REFS = new Set([
+            // Tema 1 · Constitución Española
+            "(34)", "(89)", "(33)", "(22)", "(65)", "(2)", "(98)", "(24)", "(124)", "(100)", "(101)", "(42)", "(54)", "(44)", "(130)", "(37)", "(55)", "(69)", "(135)", "(141)", "(161)", "(158)", "(28)", "(11)",
+            // Tema 2 · La Corona
+            "(248)", "(213)", "(227)", "(188)", "(206)", "(238)", "(239)", "(240)", "(247)", "(198)", "(229)",
+            // Tema 3 · Las Cortes Generales
+            "(299)", "(254)", "(259)", "(331)", "(289)", "(323)", "(302)", "(332)", "(297)", "(307)", "(304)", "(296)", "(267)", "(268)", "(272)", "(273)",
+            // Tema 4 · El Poder Judicial
+            "(438)", "(420)", "(455)", "(423)", "(443)", "(456)", "(414)", "(417)", "(341)", "(343)", "(403)", "(449)",
+            // Tema 5 · El Gobierno y la Administración
+            "(561)", "(551)", "(537)", "(553)", "(469)", "(468)", "(526)", "(519)", "(544)", "(570)", "(568)", "(471)", "(531)", "(464)", "(462)", "(555)", "(473)", "(575)",
+            // Tema 6 · El Gobierno Abierto
+            "(677)", "(679)",
+            // Tema 7 · Ley 19/2013 de Transparencia
+            "(764)", "(733)", "(691)", "(757)", "(724)", "(704)", "(742)", "(768)",
+            // Tema 8 · La Administración General del Estado
+            "(831)", "(805)", "(865)", "(862)", "(809)", "(803)", "(804)", "(820)",
+            // Tema 9 · Las Comunidades Autónomas
+            "(868)", "(872)", "(877)", "(879)", "(898)", "(900)", "(909)", "(913)", "(923)", "(940)", "(941)", "(953)", "(892)", "(893)", "(957)", "(874)",
+            // Tema 10 · Administración Local
+            "(1048)", "(1051)", "(1052)", "(1061)", "(1031)", "(980)", "(991)", "(1045)", "(1047)", "(1056)", "(970)", "(1021)",
+            // Tema 11 · La Organización de la UE
+            "(1123)", "(1093)", "(1190)", "(1196)", "(1129)", "(1128)", "(1073)", "(1181)",
+        ]);
+
         const LETTERS = ['A', 'B', 'C', 'D'];
         const STORAGE_SESSION_KEY = 'ae_oposicion_session_v3';
         const STORAGE_MISTAKES_KEY = 'ae_oposicion_mistakes_v3';
@@ -1149,6 +1190,7 @@
         let examTimerInterval = null;
         let examSecondsLeft = 90 * 60;
         let difficultyFilter = 'ALL';  // 'ALL' | 'facil' | 'intermedia' | 'dificil'
+        let importantOnly = false;     // true = solo preguntas importantes (ordenadas por tema)
         let reviewMode = null;         // null | 'session' | 'historic'
         let autoAdvanceTimer = null;
 
@@ -1266,13 +1308,15 @@
                         opts: item.opts || [],
                         c: typeof item.c === 'number' ? item.c : 0,
                         j: item.j || 'Consulta el precepto normativo correspondiente.',
-                        difficulty: item.difficulty || inferDifficulty(item)
+                        difficulty: item.difficulty || inferDifficulty(item),
+                        important: item.imp === true || IMPORTANT_REFS.has(item.ref)
                     });
                 }
             }
             ALL_QUESTIONS = list;
             uniqueCountCache = null;
             populateTemaSelector();
+            renderImportantChips();
         }
 
         // Genera dinámicamente las opciones del desplegable de temas a partir de RAW_TESTS
@@ -1351,6 +1395,7 @@
             let pool = ALL_QUESTIONS.filter(q => {
                 if (!matchesTemaFilter(q.tema, temaVal)) return false;
                 if (difficultyFilter !== 'ALL' && q.difficulty !== difficultyFilter) return false;
+                if (importantOnly && !q.important) return false;
                 if (!matchesQuestionTitleSearch(q, searchQuery)) return false;
                 return true;
             });
@@ -1603,7 +1648,8 @@
                     reviewMode,
                     tema: document.getElementById('selectTema')?.value || 'ALL',
                     limit: document.getElementById('selectLimit')?.value || '25',
-                    difficultyFilter
+                    difficultyFilter,
+                    importantOnly
                 }));
             } catch (e) {}
         }
@@ -1639,6 +1685,8 @@
                     difficultyFilter = data.difficultyFilter;
                     updateDifficultyButtons();
                 }
+                importantOnly = !!data.importantOnly;
+                updateImportantUI();
 
                 currentQuestions.forEach(q => ensureOptionOrder(q));
                 updateReviewBanner();
@@ -1717,6 +1765,68 @@
             applyFilters();
         }
 
+        // ---- Preguntas importantes ----
+        function toggleImportantOnly() {
+            importantOnly = !importantOnly;
+            updateImportantUI();
+            applyFilters();
+        }
+
+        function setImportantTema(key) {
+            importantOnly = true;
+            const select = document.getElementById('selectTema');
+            if (select) select.value = key;
+            updateImportantUI();
+            applyFilters();
+        }
+
+        function renderImportantChips() {
+            const wrap = document.getElementById('importantTemaChips');
+            const countEl = document.getElementById('importantCountBadge');
+            if (!wrap) return;
+            const seen = new Set();
+            const perTema = new Map();
+            let total = 0;
+            for (let i = 0; i < ALL_QUESTIONS.length; i++) {
+                const q = ALL_QUESTIONS[i];
+                if (!q.important) continue;
+                const key = getDedupKey(q);
+                if (seen.has(key)) continue;
+                seen.add(key);
+                total++;
+                const m = String(q.tema).match(/^(Tema\s+\d+)/i);
+                const tk = m ? m[1].replace(/\s+/g, ' ') : String(q.tema);
+                perTema.set(tk, (perTema.get(tk) || 0) + 1);
+            }
+            if (countEl) countEl.textContent = total;
+            const entries = Array.from(perTema.entries()).sort((a, b) => {
+                return parseInt((a[0].match(/\d+/) || ['9999'])[0], 10) - parseInt((b[0].match(/\d+/) || ['9999'])[0], 10);
+            });
+            const currentTema = document.getElementById('selectTema')?.value || 'ALL';
+            wrap.innerHTML = entries.map(([tk, n]) => {
+                const active = importantOnly && currentTema === tk;
+                const cls = active
+                    ? 'bg-amber-500 border-amber-600 text-white'
+                    : 'bg-white dark:bg-slate-700 border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 hover:bg-amber-100 dark:hover:bg-amber-900/40';
+                const label = tk.replace(/^Tema\s+/i, 'T');
+                return `<button type="button" onclick="setImportantTema('${escapeHtml(tk)}')" title="${escapeHtml(tk)}: ${n} preguntas clave" class="px-2.5 py-1 rounded-lg border text-xs sm:text-sm font-semibold transition ${cls}">${escapeHtml(label)} <span class="opacity-80">· ${n}</span></button>`;
+            }).join('');
+        }
+
+        function updateImportantUI() {
+            const btn = document.getElementById('btnImportant');
+            if (btn) {
+                btn.className = importantOnly
+                    ? 'w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 border border-amber-600 text-white font-bold text-sm sm:text-base shadow-sm transition'
+                    : 'w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/30 dark:hover:bg-amber-900/50 border border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-bold text-sm sm:text-base transition';
+            }
+            const state = document.getElementById('importantStateText');
+            if (state) state.textContent = importantOnly ? 'Activado' : 'Desactivado';
+            renderImportantChips();
+            updateHeaderTemaPill();
+            updateActiveFiltersBadge();
+        }
+
         function setDifficultyFilter(diff) {
             difficultyFilter = diff;
             updateDifficultyButtons();
@@ -1748,9 +1858,9 @@
             } else if (reviewMode === 'historic') {
                 pill.textContent = 'Cuaderno histórico de fallos';
             } else if (select.value === 'ALL') {
-                pill.textContent = 'Todos los temas';
+                pill.textContent = importantOnly ? '⭐ Preguntas importantes' : 'Todos los temas';
             } else {
-                pill.textContent = select.options[select.selectedIndex].text;
+                pill.textContent = (importantOnly ? '⭐ ' : '') + select.options[select.selectedIndex].text;
             }
         }
 
@@ -1758,6 +1868,7 @@
             let count = 0;
             if ((document.getElementById('selectTema')?.value || 'ALL') !== 'ALL') count++;
             if (difficultyFilter !== 'ALL') count++;
+            if (importantOnly) count++;
             if ((document.getElementById('searchInput')?.value || '').trim().length > 0) count++;
             if (reviewMode) count++;
 
@@ -1813,7 +1924,15 @@
                 pool = shuffleArray(pool);
             }
 
-            if (limitVal !== 'ALL') {
+            if (importantOnly) {
+                // Organizadas por tema (dentro de cada tema, en el orden actual)
+                pool = pool
+                    .map((q, i) => ({ q, i, n: parseInt((String(q.tema).match(/\d+/) || ['9999'])[0], 10) }))
+                    .sort((a, b) => (a.n - b.n) || (a.i - b.i))
+                    .map(x => x.q);
+            }
+
+            if (limitVal !== 'ALL' && !importantOnly) {
                 const n = parseInt(limitVal, 10);
                 if (!isNaN(n) && n > 0) {
                     pool = pool.slice(0, n);
@@ -2555,7 +2674,7 @@
                                 </span>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
-                                ${getDifficultyBadgeHtml(q.difficulty)}
+                                ${difficultyFilter !== 'ALL' ? getDifficultyBadgeHtml(q.difficulty) : ''}
                                 <span class="text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400">${escapeHtml(q.ref)}</span>
                             </div>
                         </div>
